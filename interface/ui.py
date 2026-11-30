@@ -74,10 +74,22 @@ class Ui:
                 new_age = input("Nova idade: ")
                 new_infected = input("Novo estado de infecção(s/n): ")
                 new_skill = input("Nova habilidade(forte/rapido/inteligente): ")
-                self.sobrevivente_service.update_sobrevivente(
-                    id, new_name, new_age, new_infected, new_skill
-                    )
-                print("Sobrevivente alterado com sucesso")
+                
+                confirm = input("\nConfirma a alteração?(s/n): ")
+                confirm_vals = ["s", "n"]
+                
+                if not confirm.lower() in confirm_vals:
+                    print("Valor de confirmação não aceito")
+                
+                if confirm.lower() == "s":   
+                    self.sobrevivente_service.update_sobrevivente(
+                        id, new_name, new_age, new_infected, new_skill
+                        )
+                    print("Sobrevivente alterado com sucesso")
+                
+                else:
+                    print("Sobrevivente não foi alterado")
+                    
             except ValueError as e:
                print(e)
             except sqlite3.Error as e:
