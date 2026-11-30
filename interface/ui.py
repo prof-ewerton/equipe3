@@ -1,13 +1,15 @@
 import sqlite3
 from services.sobrevivente_service import SobreviventeService 
 from services.abrigo_service import abrigoService
+from services.infectado_service import InfectadoService
 
 class Ui:
 
     def __init__(self, sobrevivente_service: SobreviventeService):
         self.MENU_OPTIONS = [
             (1, "Sobreviventes", self.menu_entity_one),
-            (2, "Abrigo", self.menu_entity_two)
+            (2, "Abrigo", self.menu_entity_two),
+            (3, "Buscar", self.menu_buscar_filtro)
         ]
         self.sobrevivente_service = sobrevivente_service
 
@@ -193,3 +195,8 @@ class Ui:
 
             else:
                 print("Opção inválida. Tente novamente.")
+                
+    def menu_buscar_filtro(self):
+        service = InfectadoService()
+        
+        print("olá mundo!")
