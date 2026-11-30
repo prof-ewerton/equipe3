@@ -10,12 +10,7 @@ class InfectadoRepository:
             cursor.execute("SELECT * FROM infectado WHERE id = ?", (search_filter,))
             registros = cursor.fetchall()
             
-            entries = []
-            
-            for registro in registros:
-                entries.append(Infectado(registro[0], registro[1], registro[2]))
-                
-            return entries
+            return registros
         finally:
             conn.close()
         
@@ -25,13 +20,8 @@ class InfectadoRepository:
             cursor = conn.cursor()
             cursor.execute("SELECT * FROM infectado WHERE type = ?", (search_filter,))
             registros = cursor.fetchall()
-            
-            entries = []
-            
-            for registro in registros:
-                entries.append(Infectado(registro[0], registro[1], registro[2]))
                 
-            return entries
+            return registros
         finally:
             conn.close()
             
@@ -42,12 +32,7 @@ class InfectadoRepository:
             cursor.execute("SELECT * FROM infectado WHERE alive = ?", (search_filter,))
             registros = cursor.fetchall()
             
-            entries = []
-            
-            for registro in registros:
-                entries.append(Infectado(registro[0], registro[1], registro[2]))
-                
-            return entries
+            return registros
         finally:
             conn.close()
     
@@ -58,11 +43,6 @@ class InfectadoRepository:
             cursor.execute("SELECT * FROM infectado WHERE loot = ?", (search_filter,))
             registros = cursor.fetchall()
             
-            entries = []
-            
-            for registro in registros:
-                entries.append(Infectado(registro[0], registro[1], registro[2]))
-                
-            return entries
+            return registros
         finally:
             conn.close()
