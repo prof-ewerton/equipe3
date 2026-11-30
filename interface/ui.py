@@ -69,6 +69,7 @@ class Ui:
             print("(0) - Retornar ao menu principal")
             print("(1) - Registrar abrigo")
             print("(2) - Excluir abrigo")
+            print("(3) - Excluir por lote")
 
             option = input("\nEscolha uma opção: ")
 
@@ -103,5 +104,51 @@ class Ui:
                     print(e)
                 except sqlite3.Error as e:
                     print("Erro no banco de dados:", e)
+                    
+            elif option == "3":
+                try:
+                    escolha_possivel = ["tipo","boolean","integer"]
+                    escolha_lote = input("Digite o lote que deseja excluir (tipo/boolean/integer): ")
+                    
+                    if escolha_lote not in escolha_possivel:
+                        print("Escolha de lote invalida")
+                        
+                    elif escolha_lote == "tipo":
+                        input_tipo = input("Qual o nome dos abrigos que você deseja excluir?")
+                        confirmacao = input("Tem certeza que deseja excluir estes abrigos? (s/n): ")
+                        if confirmacao.lower() == "s":
+                            s.delete_tipo(input_tipo)
+                            print("Abrigos excluídos com sucesso!")
+                        else:
+                            print("Exclusão cancelada.")
+                            
+                    elif escolha_lote == "boolean":
+                        input_boolean = input("Voce quer apagar os abrigos seguros ou nao-seguros?")
+                        if input_boolean.strip() == "seguros":
+                            input_seguro = True
+                            s.delete_boolean(input_seguro)
+                            print("Abrigos excluídos com sucesso!")
+                        elif input_boolean.strip() == "nao-seguros"
+                            input_seguro = False
+                            s.delete_boolean(input_seguro)
+                            print("Abrigos excluídos com sucesso!")
+                        else:
+                            print("Escolha invalida")
+
+                            
+                    elif escolha_lote == "integer":
+                        input_integer = int(input("Qual a capacidade do abrigo que voce quer apagar?"))
+                        confirmacao = input("Tem certeza que deseja excluir estes abrigos? (s/n): ")
+                        if confirmacao.lower() == "s":
+                            s.delete_integer(input_integer)
+                            print("Abrigos excluídos com sucesso!")
+                        else:
+                            print("Exclusão cancelada.")
+                        
+                except ValueError as e:
+                    print(e)
+                except sqlite3.Error as e:
+                    print("Erro no banco de dados:", e)
+
             else:
                 print("Opção inválida. Tente novamente.")
