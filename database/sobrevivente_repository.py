@@ -12,3 +12,24 @@ class SobreviventeRepository:
             )
             
             conn.commit()
+    
+    def read_sobrevivente(self, id):
+        with closing(get_db_connection()) as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT * FROM registros WHERE id = ?
+            """, (id)
+            )
+            sobrevivente_info = cursor.fetchone()
+            return sobrevivente_data
+
+    
+    def update_sobrevivente(self, id, name, age, infected, skill):
+        with closing(get_db_connection()) as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                UPDATE tabela
+                SET name = ?, age = ?, infected = ?, skill = ?
+                WHERE id = ?
+            """, (name, age, infected, skill, id)
+            )
