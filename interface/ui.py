@@ -1,3 +1,4 @@
+import sqlite3
 from services.sobrevivente_service import SobreviventeService 
 from services.abrigo_service import abrigoService
 
@@ -62,23 +63,33 @@ class Ui:
                print(e)
     
     def menu_entity_two(self):
-        print("\n===== Apocalipse Zumbi =====")
-        print("== Abrigo ==")
-        
-        print("(0) - Retornar ao menu principal")
-        print("(1) - Registrar abrigo")
-        
-        option = input("\nEscolha uma opção: ")
-        
-        if option == "0":
-            self.show()
-        elif option == "1":
-            try:
-                nome = input("Digite o nome do seu abrigo: ")
-                capacidade = input("Digite a capacidade do seu abrigo: ")
-                seguro = input("Seu abrigo é seguro?(s/n): ")
-                localizacao = input("Qual a localizacao do seu abrigo?(garanhuns/londrina/miami): ")
-                s = abrigoService()
-                s.add_abrigo(nome, capacidade, seguro, localizacao)
-            except ValueError as e:
-               print(e)
+        s = abrigoService()
+
+        while True:
+            print("\n===== Apocalipse Zumbi =====")
+            print("== Abrigo ==")
+
+            print("(0) - Retornar ao menu principal")
+            print("(1) - Registrar abrigo")
+
+            option = input("\nEscolha uma opção: ")
+
+            if option == "0":
+                return
+
+            elif option == "1":
+                try:
+                    nome = input("Digite o nome do seu abrigo: ")
+                    capacidade = input("Digite a capacidade do seu abrigo: ")
+                    seguro = input("Seu abrigo é seguro?(s/n): ")
+                    localizacao = input("Qual a localizacao do seu abrigo?(garanhuns/londrina/miami): ")
+                    abrigo = s.add_abrigo(nome, capacidade, seguro, localizacao)
+                    print(f"Abrigo cadastrado com sucesso! (ID: {abrigo.id})")
+                except ValueError as e:
+                    print(e)
+                except sqlite3.Error as e:
+                    print("Erro no banco de dados:", e)
+
+
+            else:
+                print("Opção inválida. Tente novamente.")
