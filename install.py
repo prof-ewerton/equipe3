@@ -54,6 +54,25 @@ def install():
                 ('Abrigo do Oeste', 30, 1, 'garanhuns'),
                 ('Abrigo do Noroeste', 80, 0, 'londrina');
         """)
+        
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS infectado (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                type TEXT NOT NULL,
+                alive BOOLEAN,
+                loot TEXT
+            );
+        """)
+        
+        cursor.execute("""
+            INSERT INTO infectado (type, alive, loot)
+            VALUES
+                ('runner', 1, 'retalho'),
+                ('tank', 0, 'carne enlatada'),
+                ('normal', 1, 'carne enlatada'),
+                ('runner', 1, 'taco de beisebal'),
+                ('normal', 1, 'arma de fogo');
+        """)
 
         conn.commit()
 
