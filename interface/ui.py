@@ -169,7 +169,7 @@ class Ui:
                             input_seguro = True
                             s.delete_boolean(input_seguro)
                             print("Abrigos excluídos com sucesso!")
-                        elif input_boolean.strip() == "nao-seguros"
+                        elif input_boolean.strip() == "nao-seguros":
                             input_seguro = False
                             s.delete_boolean(input_seguro)
                             print("Abrigos excluídos com sucesso!")
