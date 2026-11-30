@@ -32,6 +32,11 @@ class SobreviventeService:
         data = self.repository.read_sobrevivente(id)
         return Sobrevivente(data[0], data[1], data[2], data[3], data[4])
     
+    def skill_values(self):
+        skill_vals = self.repository.skill_values()
+        skill_vals_clean = [val[0] for val in skill_vals]
+        return skill_vals_clean
+    
     def update_sobrevivente(self, id, name, age, infected, skill):
         infected_vals = ["s", "n"]
         
