@@ -94,6 +94,7 @@ class Ui:
 
             print("(0) - Retornar ao menu principal")
             print("(1) - Registrar abrigo")
+            print("(2) - Excluir abrigo")
 
             option = input("\nEscolha uma opção: ")
 
@@ -114,5 +115,19 @@ class Ui:
                     print("Erro no banco de dados:", e)
 
 
+            elif option == "2":
+                try:
+                    abrigo_id = input("Digite o ID do abrigo que deseja excluir: ")
+                    confirmacao = input(f"Tem certeza que deseja excluir este abrigo? (s/n): ")
+
+                    if confirmacao.lower() == "s":
+                        s.delete_abrigo(abrigo_id)
+                        print("Abrigo excluído com sucesso!")
+                    else:
+                        print("Exclusão cancelada.")
+                except ValueError as e:
+                    print(e)
+                except sqlite3.Error as e:
+                    print("Erro no banco de dados:", e)
             else:
                 print("Opção inválida. Tente novamente.")
