@@ -3,16 +3,40 @@ from database.abrigo_repository import abrigoRepository
 
 class abrigoService:
 
-    def __init__(self, repository):
-        self.repository=repository
+    def __init__(self):
+        self.repository= abrigoRepository()
 
-    def create(self, nome: str, capacidade: int, seguro: bool, localizacao: str) -> Abrigo:
+    def _validar_dados(self, nome, capacidade, seguro, localizacao):
         localicao_possivel = ["garanhuns", "londrina", "miami"]
-        localicao_clean = localizacao.lower().strip()
-        
-        # Não tenho certeza se isso funciona
-        if localicao_clean not in localicao_possivel:
+        opcoes_possiveis = ["s", "n"]
+
+        if nome.strip() == "":
+            raise ValueError("O nome do abrigo não pode ser vazio")
+
+        try:
+            capacidade_int = int(capacidade)
+        except ValueError:
+            raise ValueError("A capacidade deve ser um número inteiro")
+
+        if capacidade_int < 0:
+            raise ValueError("A capacidade do abrigo não pode ser negativa")
+
+        if seguro.lower() not in opcoes_possiveis:
+            raise ValueError("A seguridade só pode receber s ou n como valor")
+
+        if localizacao not in localicao_possivel:
             raise ValueError("Essa localização não se encaixa entre as disponíveis")
-        
-        new_abrigo = (nome, capacidade, seguro, localizacao_clean)
-        return self.repository.create(new_abrigo)
+
+        seguro_bool = True if seguro.lower() == "s" else False
+        return nome.strip(), capacidade_int, seguro_bool, localizacao
+
+    def add_abrigo(self, nome, capacidade, seguro, localizacao) -> Abrigo:
+        nome_limpo, capacidade_int, seguro_bool, localizacao = self._validar_dados(
+            nome, capacidade, seguro, localizacao
+        )
+        return self.repository.create(
+            nome_limpo,
+            capacidade_int,
+            seguro_bool,
+            localizacao
+        )

@@ -11,19 +11,18 @@ class SobreviventeService:
         if name.strip() == "":
             raise ValueError("O nome do sobrevivente não pode ser vazio")
         if not age.isdigit():
-            raise ValueError("A idade deve ser um número")
-        if int(age) < 0:
-            raise ValueError("A idade do sobrevivente não pode ser negativa")
+            raise ValueError("A idade deve ser um número positivo")
         if not infected.lower() in infected_vals:
             raise ValueError("Infectado só pode receber s ou n como valor")
         if not skill in skill_cat:
             raise ValueError("A categoria da habilidade não é valida")
         
         infec_bool = True if infected.lower() == "s" else False
-        
+        age = int(age)
+
         self.repository.create_sobrevivente(
             name=name,
-            age=int(age),
+            age=age,
             infected=infec_bool,
             skill=skill
         )

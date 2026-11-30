@@ -1,4 +1,4 @@
-import sqlite3
+
 from database.connection import get_db_connection
 from contextlib import closing
 
@@ -6,8 +6,17 @@ from contextlib import closing
 def install():
     with closing(get_db_connection()) as conn:
         cursor = conn.cursor()
+        
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS produto (
+            DROP TABLE IF EXISTS sobrevivente;
+        """)
+        
+        cursor.execute("""
+            DROP TABLE IF EXISTS abrigo;
+        """)
+        
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS sobrevivente (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 age INTEGER,
@@ -15,17 +24,17 @@ def install():
                 skill TEXT
             );
         """)
-        
+
         cursor.execute("""
-            INSERT INTO produto (name, age, infected, skill)
+            INSERT INTO sobrevivente (name, age, infected, skill)
             VALUES
                 ('Marcos', 23, 0, 'rapido'),
                 ('Julia', 53, 0, 'forte'),
                 ('Murilo', 27, 0, 'inteligente'),
                 ('Mateus', 29, 1, 'forte'),
                 ('João', 34, 0, 'inteligente');
-            """)
-        
+        """)
+
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS abrigo (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,6 +44,7 @@ def install():
                 localizacao TEXT
             );
         """)
+
         cursor.execute("""
             INSERT INTO abrigo (nome, capacidade, seguro, localizacao)
             VALUES
@@ -42,6 +52,10 @@ def install():
                 ('Abrigo do Sul', 100, 0, 'miami'),
                 ('Abrigo do Leste', 70, 0, 'londrina'),
                 ('Abrigo do Oeste', 30, 1, 'garanhuns'),
-                ('Abrigo do Noroeste', 80, 0, 'londrina');            
+                ('Abrigo do Noroeste', 80, 0, 'londrina');
         """)
+
         conn.commit()
+
+if __name__ == "__main__":
+    install()
