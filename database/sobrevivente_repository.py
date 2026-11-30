@@ -22,7 +22,6 @@ class SobreviventeRepository:
             )
             sobrevivente_data = cursor.fetchone()
             return sobrevivente_data
-
     
     def update_sobrevivente(self, id, name, age, infected, skill):
         with closing(get_db_connection()) as conn:
