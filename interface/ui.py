@@ -199,4 +199,50 @@ class Ui:
     def menu_buscar_filtro(self):
         service = InfectadoService()
         
-        print("olá mundo!")
+        print("\n===== Apocalipse Zumbi =====")
+        print("== Buscar Infectado ==")
+        
+        print("(0) - Retornar ao menu principal")
+        print("(1) - Buscar por Id")
+        print("(2) - Buscar por Tipo")
+        print("(3) - Buscar por Loot")
+        print("(4) - Buscar por Estado (Vivo ou morto)")
+
+        option = int(input("\nEscolha um filtro: "))
+            
+        if option == 0:
+            return
+        
+        elif option == 1:
+            search_filter = input("Digite o id: ")
+            entidades = service.find_with_idfilter(search_filter)
+            self.show_entities(entidades)
+            input("digite enter para continuar...")
+        
+        elif option == 2:
+            search_filter = input("Digite o Tipo: ")
+            entidades = service.find_with_typefilter(search_filter)
+            self.show_entities(entidades)
+            input("digite enter para continuar...")
+            
+        elif option == 3:
+            search_filter = input("Digite o Loot: ")
+            entidades = service.find_with_lootfilter(search_filter)
+            self.show_entities(entidades)
+            input("digite enter para continuar...")
+            
+        elif option == 4:
+            search_filter = input("Digite o estado: ")
+            estados = {"vivo" : 1, "morto" : 0}
+            estados.get(search_filter.lower())
+            entidades = service.find_with_idfilter(search_filter)
+            self.show_entities(entidades)
+            input("digite enter para continuar...")
+
+    def show_entities(self, entities):
+        for entidade in entities:
+            print(entidade.type)
+            print(entidade.alive)
+            print(entidade.loot)
+            
+            

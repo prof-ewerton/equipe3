@@ -3,8 +3,8 @@ from database.infectado_repository import InfectadoRepository
 
 class InfectadoService:
     
-    def find_with_idfilter(self, search_filter, repository):
-        repo = repository
+    def find_with_idfilter(self, search_filter):
+        repo = InfectadoRepository()
         
         registros = repo.find_with_idfilter(search_filter)
         
