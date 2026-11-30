@@ -56,3 +56,6 @@ def install():
         """)
 
         conn.commit()
+
+if __name__ == "__main__":
+    install()
