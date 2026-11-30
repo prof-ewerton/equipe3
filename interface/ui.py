@@ -167,12 +167,20 @@ class Ui:
                         input_boolean = input("Voce quer apagar os abrigos seguros ou nao-seguros?")
                         if input_boolean.strip() == "seguros":
                             input_seguro = True
-                            s.delete_boolean(input_seguro)
-                            print("Abrigos excluídos com sucesso!")
+                            confirmacao = input("Tem certeza que deseja excluir estes abrigos? (s/n): ")
+                            if confirmacao.lower() == "s":
+                                s.delete_boolean(input_seguro)
+                                print("Abrigos excluídos com sucesso!")
+                            else:
+                                print("Exclusão cancelada.")
+
                         elif input_boolean.strip() == "nao-seguros":
                             input_seguro = False
-                            s.delete_boolean(input_seguro)
-                            print("Abrigos excluídos com sucesso!")
+                            if confirmacao.lower() == "s":
+                                s.delete_boolean(input_seguro)
+                                print("Abrigos excluídos com sucesso!")
+                            else:
+                                print("Exclusão cancelada.")
                         else:
                             print("Escolha invalida")
 
