@@ -241,8 +241,8 @@ class Ui:
 
     def show_entities(self, entities):
         for entidade in entities:
-            print(entidade.type)
-            print(entidade.alive)
-            print(entidade.loot)
+            print("tipo: ", entidade.type)
+            print("Vivo: ", entidade.alive)
+            print("Loot: ", entidade.loot)
             
             

@@ -11,42 +11,42 @@ class InfectadoService:
         entities = []
         
         for registro in registros:
-            entities.append(Infectado(registro[0], registro[1], registro[2]))
+            entities.append(Infectado(registro[1], registro[2], registro[3]))
                             
         return entities
     
-    def find_with_typefilter(self, search_filter, repository):
-        repo = repository
+    def find_with_typefilter(self, search_filter):
+        repo = InfectadoRepository()
         
         registros = repo.find_with_typefilter(search_filter)
         
         entities = []
         
         for registro in registros:
-            entities.append(Infectado(registro[0], registro[1], registro[2]))
+            entities.append(Infectado(registro[1], registro[2], registro[3]))
                             
         return entities
     
-    def find_with_alivefilter(self, search_filter, repository):
-        repo = repository
+    def find_with_alivefilter(self, search_filter):
+        repo = InfectadoRepository()
         
         registros = repo.find_with_alivefilter(search_filter)
         
         entities = []
         
         for registro in registros:
-            entities.append(Infectado(registro[0], registro[1], registro[2]))
+            entities.append(Infectado(registro[1], registro[2], registro[3]))
                             
         return entities
     
-    def find_with_lootfilter(self, search_filter, repository):
-        repo = repository
+    def find_with_lootfilter(self, search_filter):
+        repo = InfectadoRepository()
         
         registros = repo.find_with_lootfilter(search_filter)
         
         entities = []
         
         for registro in registros:
-            entities.append(Infectado(registro[0], registro[1], registro[2]))
+            entities.append(Infectado(registro[1], registro[2], registro[3]))
                             
         return entities
