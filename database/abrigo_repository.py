@@ -33,3 +33,37 @@ class abrigoRepository:
             return cursor.rowcount > 0
         finally:
             conn.close()
+
+# Deletes por especificacoes
+    def delete_tipo(self, abrigo_tipo):
+        conn = get_db_connection()
+        try:
+            cursor = conn.cursor()
+            sql = "DELETE FROM abrigo WHERE nome = ?"
+            cursor.execute(sql, (abrigo_tipo,))
+            conn.commit()
+            return cursor.rowcount > 0
+        finally:
+            conn.close()
+            
+    def delete_boolean(self, abrigo_boolean):
+        conn = get_db_connection()
+        try:
+            cursor = conn.cursor()
+            sql = "DELETE FROM abrigo WHERE seguro = ?"
+            cursor.execute(sql, (abrigo_boolean,))
+            conn.commit()
+            return cursor.rowcount > 0
+        finally:
+            conn.close()
+            
+    def delete_integer(self, abrigo_integer):
+        conn = get_db_connection()
+        try:
+            cursor = conn.cursor()
+            sql = "DELETE FROM abrigo WHERE capacidade = ?"
+            cursor.execute(sql, (abrigo_integer,))
+            conn.commit()
+            return cursor.rowcount > 0
+        finally:
+            conn.close()
