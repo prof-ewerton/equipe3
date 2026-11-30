@@ -6,7 +6,7 @@ class SobreviventeRepository:
         with closing(get_db_connection()) as conn:
             cursor = conn.cursor()
             cursor.execute("""
-                INSERT INTO produto (name, age, infected, skill)
+                INSERT INTO sobrevivente (name, age, infected, skill)
                 VALUES (?, ?, ?, ?);
             """, (name, age, infected, skill)
             )
@@ -17,10 +17,10 @@ class SobreviventeRepository:
         with closing(get_db_connection()) as conn:
             cursor = conn.cursor()
             cursor.execute("""
-                SELECT * FROM registros WHERE id = ?
+                SELECT * FROM sobrevivente WHERE id = ?
             """, (id)
             )
-            sobrevivente_info = cursor.fetchone()
+            sobrevivente_data = cursor.fetchone()
             return sobrevivente_data
 
     
