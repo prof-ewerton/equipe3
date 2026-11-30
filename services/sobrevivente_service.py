@@ -30,7 +30,7 @@ class SobreviventeService:
         
     def read_sobrevivente(self, id):
         data = self.repository.read_sobrevivente(id)
-        return Sobrevivente(data[0], data[1], data[2], data[3])
+        return Sobrevivente(data[0], data[1], data[2], data[3], data[4])
     
     def update_sobrevivente(self, id, name, age, infected, skill):
         self.repository.update_sobrevivente(id, name, age, infected, skill)
