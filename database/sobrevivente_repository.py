@@ -22,8 +22,16 @@ class SobreviventeRepository:
             )
             sobrevivente_data = cursor.fetchone()
             return sobrevivente_data
-
     
+    def skill_values(self):
+        with closing(get_db_connection()) as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT DISTINCT skill FROM sobrevivente
+            """)
+            vals = cursor.fetchall()
+            return vals
+            
     def update_sobrevivente(self, id, name, age, infected, skill):
         with closing(get_db_connection()) as conn:
             cursor = conn.cursor()
