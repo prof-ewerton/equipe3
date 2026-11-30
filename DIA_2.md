@@ -24,3 +24,11 @@ Disponibilizar a exclusão simultânea de múltiplos registros com base nos segu
 - Por Integer: excluir todos os registros cujo atributo Integer possua valor superior ou inferior a um número informado pelo usuário.
 
 Antes de efetivar a operação, deverá ser apresentada a quantidade de registros que serão excluídos, seguida de uma solicitação de confirmação. A exclusão deverá ser realizada no banco de dados SQLite.
+
+## RF05 — Pesquisar registros
+
+Disponibilizar a pesquisa de registros cadastrados utilizando filtros associados aos atributos String, Integer, Boolean e Tipo. A pesquisa deverá possibilitar a combinação de diferentes critérios, retornando somente os registros que atendam às condições informadas. Para o atributo Tipo, deverá ser possível informar livremente o valor desejado como critério de pesquisa.
+
+## RF06 — Paginação dos resultados da pesquisa
+
+Apresentar os resultados das pesquisas de forma paginada, possibilitando a navegação entre as páginas disponíveis e a definição da quantidade de registros exibidos por página. Também deverá ser apresentada a quantidade total de registros encontrados.
