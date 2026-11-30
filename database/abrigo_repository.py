@@ -22,3 +22,14 @@ class abrigoRepository:
             return abrigo
         finally:
             conn.close()
+    
+    def delete(self, abrigo_id):
+        conn = get_db_connection()
+        try:
+            cursor = conn.cursor()
+            sql = "DELETE FROM abrigo WHERE id = ?"
+            cursor.execute(sql, (abrigo_id,))
+            conn.commit()
+            return cursor.rowcount > 0
+        finally:
+            conn.close()
