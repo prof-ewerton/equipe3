@@ -40,3 +40,8 @@ class abrigoService:
             seguro_bool,
             localizacao
         )
+    def delete_abrigo(self, abrigo_id):
+        return self.repository.delete(id_int)
+    # Eu poderia criar um metodo no repository para buscar um id especifico no banco
+    # Para que que dessa forma eu pudesse checar se o id existe de fato e so assim excluir
+    # Mas foge do escopo do requisito
