@@ -28,8 +28,10 @@ class SobreviventeRepository:
         with closing(get_db_connection()) as conn:
             cursor = conn.cursor()
             cursor.execute("""
-                UPDATE tabela
+                UPDATE sobrevivente
                 SET name = ?, age = ?, infected = ?, skill = ?
                 WHERE id = ?
             """, (name, age, infected, skill, id)
             )
+            
+            conn.commit()
