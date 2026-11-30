@@ -44,6 +44,7 @@ class Ui:
         
         print("(0) - Retornar ao menu principal")
         print("(1) - Registrar sobrevivente")
+        print("(2) - Alterar sobrevivente")
         
         option = input("\nEscolha uma opção: ")
         
@@ -58,6 +59,31 @@ class Ui:
                 self.sobrevivente_service.add_sobrevivente(name, age, infected, skill)
             except ValueError as e:
                print(e)
+            except sqlite3.Error as e:
+                print(f"Erro ao realizar operação no banco: {e}")
+            
+        elif option == "2":
+            try:
+                id = input("Qual o id do sobrevivente que você quer alterar?: ")
+                sobrevivente = self.sobrevivente_service.read_sobrevivente(id)
+                infectado = "não" if sobrevivente.infected == 0 else "sim"
+                print(
+                    f"id:{sobrevivente.id}\nname:{sobrevivente.name}\nage:{sobrevivente.age}\ninfectado?:{sobrevivente.infected}\nhabilidade:{sobrevivente.skill}"
+                      )
+                new_name = input("Novo nome: ")
+                new_age = input("Nova idade: ")
+                new_infected = input("Novo estado de infecção(s/n): ")
+                new_skill = input("Nova habilidade(forte/rapido/inteligente): ")
+                self.sobrevivente_service.update_sobrevivente(
+                    id, new_name, new_age, new_infected, new_skill
+                    )
+                print("Sobrevivente alterado com sucesso")
+            except ValueError as e:
+               print(e)
+            except sqlite3.Error as e:
+                print(f"Erro ao realizar operação no banco: {e}")
+        else:
+            print("Opção inválida. Tente novamente.")
     
     def menu_entity_two(self):
         s = abrigoService()
