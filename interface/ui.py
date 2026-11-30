@@ -73,7 +73,10 @@ class Ui:
                 new_name = input("Novo nome: ")
                 new_age = input("Nova idade: ")
                 new_infected = input("Novo estado de infecção(s/n): ")
-                new_skill = input("Nova habilidade(forte/rapido/inteligente): ")
+                
+                skill_vals = self.sobrevivente_service.skill_values()
+                print(f"habilidade já existentes: {skill_vals}")
+                new_skill = input("Nova habilidade do sobrevivente: ")
                 
                 confirm = input("\nConfirma a alteração?(s/n): ")
                 confirm_vals = ["s", "n"]
