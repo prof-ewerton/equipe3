@@ -4,13 +4,12 @@ from services.abrigo_service import abrigoService
 
 class Ui:
 
-    #def __init__(self, sobrevivente_service: SobreviventeService):
-    def __init__(self):
+    def __init__(self, sobrevivente_service: SobreviventeService):
         self.MENU_OPTIONS = [
             (1, "Sobreviventes", self.menu_entity_one),
             (2, "Abrigo", self.menu_entity_two)
         ]
-        #self.sobrevivente_service = sobrevivente_service
+        self.sobrevivente_service = sobrevivente_service
 
     def show(self):
         while True:
@@ -27,8 +26,6 @@ class Ui:
             if option == "0":
                 print("Encerrando...")
                 break
-            if option == "1":
-                self.menu_entity_one()
 
             selected = False
 
@@ -51,7 +48,7 @@ class Ui:
         option = input("\nEscolha uma opção: ")
         
         if option == "0":
-            self.show()
+            return
         elif option == "1":
             try:
                 name = input("Digite o nome do seu sobrevivente: ")

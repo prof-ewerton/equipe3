@@ -6,9 +6,17 @@ from contextlib import closing
 def install():
     with closing(get_db_connection()) as conn:
         cursor = conn.cursor()
-
+        
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS produto (
+            DROP TABLE IF EXISTS sobrevivente;
+        """)
+        
+        cursor.execute("""
+            DROP TABLE IF EXISTS abrigo;
+        """)
+        
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS sobrevivente (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 name TEXT NOT NULL,
                 age INTEGER,
@@ -18,7 +26,7 @@ def install():
         """)
 
         cursor.execute("""
-            INSERT INTO produto (name, age, infected, skill)
+            INSERT INTO sobrevivente (name, age, infected, skill)
             VALUES
                 ('Marcos', 23, 0, 'rapido'),
                 ('Julia', 53, 0, 'forte'),
@@ -48,3 +56,6 @@ def install():
         """)
 
         conn.commit()
+
+if __name__ == "__main__":
+    install()
