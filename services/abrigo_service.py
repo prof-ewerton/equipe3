@@ -41,7 +41,17 @@ class abrigoService:
             localizacao
         )
     def delete_abrigo(self, abrigo_id):
-        return self.repository.delete(id_int)
+        return self.repository.delete(abrigo_id)
     # Eu poderia criar um metodo no repository para buscar um id especifico no banco
     # Para que que dessa forma eu pudesse checar se o id existe de fato e so assim excluir
     # Mas foge do escopo do requisito
+
+    # Deletes de lote
+    def delete_tipo(self, abrigo_tipo):
+        return self.repository.delete_tipo(abrigo_tipo)
+    
+    def delete_boolean(self, abrigo_boolean):
+        return self.repository.delete_boolean(abrigo_boolean)
+    
+    def delete_integer(self, abrigo_integer):
+        return self.repository.delete_integer(abrigo_integer)
